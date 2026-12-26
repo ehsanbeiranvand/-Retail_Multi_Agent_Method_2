@@ -1,0 +1,48 @@
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Git
+.git/
+.gitignore
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Private backups
+backups/
+**/*.bak
+
+# Logs
+**/*.log
+logs/
+
+# n8n workflows
+workflows/
+
+# Deployment scripts
+scripts/
+
+# Local database files
+data/*.db
+data/*.db-*
+
+# Operating system files
+Thumbs.db
+.DS_Store
+# Test database
+data_test/

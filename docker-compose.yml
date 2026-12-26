@@ -1,0 +1,55 @@
+name: retail-multi-agent-method-2
+
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      MODEL_NAME: qwen2.5:3b
+      DATABASE_PATH: data/retail.db
+
+    volumes:
+      - ./data_test:/app/data
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    networks:
+      - retail_network
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5679:5678"
+
+    volumes:
+      - retail_n8n_data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    depends_on:
+      - backend
+
+    networks:
+      - retail_network
+
+volumes:
+  retail_n8n_data:
+
+networks:
+  retail_network:
+    driver: bridge

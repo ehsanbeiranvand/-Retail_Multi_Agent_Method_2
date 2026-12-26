@@ -1,0 +1,35 @@
+{
+    "project": "Retail_Multi_Agent_Method_2",
+    "environment": {
+        "operating_system": "Windows 10 Pro",
+        "architecture": "x86_64",
+        "python": "3.10.2",
+        "pip": "21.2.4",
+        "requirements_file": "requirements-lock.txt"
+    },
+    "llm": {
+        "runtime": "Ollama",
+        "runtime_version": "0.40.1",
+        "model": "qwen2.5:3b",
+        "model_id": "357c53fb659c",
+        "model_size": "1.9 GB",
+        "execution": "CPU",
+        "deployment": "local"
+    },
+    "docker": {
+        "version": "29.10.2",
+        "compose_version": "5.8.1"
+    },
+    "n8n": {
+        "version": "3.7.4",
+        "image": "docker.n8n.io/n8nio/n8n",
+        "image_digest": "sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c",
+        "container_name": "n8n",
+        "volume": "n8n_data",
+        "port": 5678
+    },
+    "database": {
+        "engine": "SQLite",
+        "path": "data/retail.db"
+    }
+}

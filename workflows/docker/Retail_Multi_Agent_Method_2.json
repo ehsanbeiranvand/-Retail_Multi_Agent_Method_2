@@ -1,0 +1,166 @@
+{
+  "name": "Retail_Multi_Agent_Method_2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -80
+      ],
+      "id": "00bf37d6-c62a-4986-858f-7248b815bfe2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://backend:8000/health",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        -192
+      ],
+      "id": "70704256-a033-492b-9141-c0f121532bb3",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/agents/sales",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"message\": \"چه محصولاتی دارید؟\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -144,
+        112
+      ],
+      "id": "74de7588-c7f2-4956-83b4-cf74dd47fd3c",
+      "name": "Sales Agent"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/agents/inventory",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -144,
+        288
+      ],
+      "id": "88a30305-d7a2-43a1-b8ac-847122ad109a",
+      "name": "Inventory Agent"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/agents/marketing",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"category\": null\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -160,
+        512
+      ],
+      "id": "55c72ccb-acb0-4f4f-8b86-a6808a7281fc",
+      "name": "Marketing Agent"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/agents/support",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"order_id\": 1,\n  \"customer_phone\": \"09123456789\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -176,
+        752
+      ],
+      "id": "5d27faf4-1d23-4d27-9853-89db5d32ff52",
+      "name": "Support Agent"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sales Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Inventory Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Marketing Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Support Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Inventory Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Marketing Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1b67ce57-a68a-4875-b30a-ba1957a195f5",
+  "meta": {
+    "instanceId": "106e7d3a0dad2c2aca2c8b492a983f5749602fd3d18c348966d7acf617dea627"
+  },
+  "nodeGroups": [],
+  "id": "gz4CLgR2OsNWn3KE",
+  "tags": []
+}
